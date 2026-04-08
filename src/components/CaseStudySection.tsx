@@ -18,6 +18,8 @@ interface CaseStudySectionProps {
   reversed?: boolean;
   backgroundClass?: string;
   showVisitButton?: boolean;
+  /** Corner for the image overlay link (Verde uses upper-left). */
+  visitButtonCorner?: "left" | "right";
 }
 
 const CaseStudySection = ({ 
@@ -35,7 +37,8 @@ const CaseStudySection = ({
   teamSize,
   reversed = false,
   backgroundClass = "bg-background",
-  showVisitButton = true
+  showVisitButton = true,
+  visitButtonCorner = "right"
 }: CaseStudySectionProps) => {
   return (
     <section id={id} className={`py-20 ${backgroundClass}`}>
@@ -67,7 +70,13 @@ const CaseStudySection = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent"></div>
                   {showVisitButton && websiteUrl && websiteUrl !== "#" && (
-                    <div className="absolute top-4 right-4">
+                    <div
+                      className={
+                        visitButtonCorner === "left"
+                          ? "absolute top-4 left-4"
+                          : "absolute top-4 right-4"
+                      }
+                    >
                       <Button
                         size="sm"
                         variant="secondary"

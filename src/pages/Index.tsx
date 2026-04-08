@@ -108,6 +108,7 @@ const Index = () => {
           reversed={index % 2 === 1}
           backgroundClass={study.id === 'blockchain' ? 'bg-muted/30' : undefined}
           showVisitButton={study.id === "fintech" || study.id === "blockchain"}
+          visitButtonCorner={study.id === "blockchain" ? "left" : "right"}
         />
       ))}
 
