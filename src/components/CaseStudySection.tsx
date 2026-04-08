@@ -66,16 +66,22 @@ const CaseStudySection = ({
                     className="w-full h-96 object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background/20 via-transparent to-transparent"></div>
-                  {showVisitButton && (
+                  {showVisitButton && websiteUrl && websiteUrl !== "#" && (
                     <div className="absolute top-4 right-4">
-                      <Button 
+                      <Button
                         size="sm"
                         variant="secondary"
                         className="opacity-90 hover:opacity-100"
-                        onClick={() => window.open(websiteUrl, '_blank', 'noopener,noreferrer')}
+                        asChild
                       >
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Visit Live Site
+                        <a
+                          href={websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <ExternalLink className="w-4 h-4 mr-2" />
+                          Visit Live Site
+                        </a>
                       </Button>
                     </div>
                   )}

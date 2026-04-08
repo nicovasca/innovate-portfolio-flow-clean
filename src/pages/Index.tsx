@@ -33,7 +33,9 @@ const Index = () => {
       category: "Blockchain",
       description:
         "A tokenized crowdfunding platform that lets users invest in real-world green projects (solar, wind, hydro) with card, bank, or crypto. Investors connect a wallet and receive on-chain tokens representing their contribution while the app tracks progress and expected ROI. Deployed and validated on Sepolia testnet.",
-      websiteUrl: "#",
+      websiteUrl:
+        import.meta.env.VITE_VERDE_LIVE_URL?.trim() ||
+        "https://verdeventures.vercel.app/",
       imageSrc: blockchainImage,
       techStack: [
         "Solidity",
@@ -105,7 +107,7 @@ const Index = () => {
           {...study}
           reversed={index % 2 === 1}
           backgroundClass={study.id === 'blockchain' ? 'bg-muted/30' : undefined}
-          showVisitButton={study.id === 'fintech'}
+          showVisitButton={study.id === "fintech" || study.id === "blockchain"}
         />
       ))}
 
